@@ -109,10 +109,10 @@ export async function PUT(request, { params }) {
   }
 
   if (body.status === 'done' && task.status !== 'done') {
-    updates.push('completed_at = datetime("now")');
+    updates.push("completed_at = datetime('now')");
   }
 
-  updates.push('updated_at = datetime("now")');
+  updates.push("updated_at = datetime('now')");
   values.push(params.id);
 
   db.prepare(`UPDATE tasks SET ${updates.join(', ')} WHERE id = ?`).run(...values);
