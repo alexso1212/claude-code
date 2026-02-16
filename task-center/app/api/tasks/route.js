@@ -57,7 +57,7 @@ export async function GET(request) {
     params.push(assigneeId);
   }
 
-  sql += ' ORDER BY t.priority = "urgent" DESC, t.priority = "high" DESC, t.due_date ASC, t.created_at DESC';
+  sql += " ORDER BY (t.priority = 'urgent') DESC, (t.priority = 'high') DESC, t.due_date ASC, t.created_at DESC";
 
   const tasks = db.prepare(sql).all(...params);
 
